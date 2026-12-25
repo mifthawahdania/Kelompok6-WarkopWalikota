@@ -66,3 +66,43 @@ class MifthaMenuLinkedList:
             total += curr.harga * curr.stok
             curr = curr.next
         return total
+
+class MifthaUndoNode:
+    def __init__(self, kode, nama, harga, jumlah):
+        self.kode = kode
+        self.nama = nama
+        self.harga = harga
+        self.jumlah = jumlah
+        self.subtotal = harga * jumlah
+        self.next = None
+
+
+class MifthaUndoStack:
+    def __init__(self):
+        self.top = None
+
+    def miftha_is_empty(self):
+        return self.top is None
+
+    def miftha_push(self, kode, nama, harga, jumlah):
+        node_baru = MifthaUndoNode(kode, nama, harga, jumlah)
+        node_baru.next = self.top
+        self.top = node_baru
+
+    def miftha_pop(self):
+        if self.top is None:
+            return None
+        node_hapus = self.top
+        self.top = self.top.next
+        node_hapus.next = None
+        return node_hapus
+
+    def miftha_tampilkan_keranjang(self):
+        if self.top is None:
+            print("  [Keranjang masih kosong]")
+            return
+        print("  --- Isi Keranjang (Item Terakhir di Paling Atas) ---")
+        curr = self.top
+        while curr is not None:
+            print(f"  - {curr.nama} x{curr.jumlah} = Rp {curr.subtotal:,}")
+            curr = curr.next
