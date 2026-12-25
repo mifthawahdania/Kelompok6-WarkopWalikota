@@ -134,3 +134,79 @@ def miftha_demo_output():
         print(f">> UNDO (Pop) berhasil: {batal.nama} x{batal.jumlah} dikembalikan ke stok.")
     keranjang.miftha_tampilkan_keranjang()
     print(f"Sisa stok Jalangkote: {katalog.miftha_cari_menu(101).stok} porsi | Kopi Susu: {katalog.miftha_cari_menu(104).stok} porsi")
+
+class RahmaniaAntreanNode:
+    def __init__(self, no_pesanan, nama_pelanggan, rincian, total_item, total_bayar):
+        self.no_pesanan = no_pesanan
+        self.nama_pelanggan = nama_pelanggan
+        self.rincian = rincian
+        self.total_item = total_item
+        self.total_bayar = total_bayar
+        self.prev = None
+        self.next = None
+
+
+class RahmaniaDapurDeque:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        # [LIVE-EDIT NABILA]: Ubah angka 2 menjadi 4
+        self.batas_prioritas = 2
+
+    def rahmania_enqueue(self, no_pesanan, nama_pelanggan, rincian, total_item, total_bayar):
+        node_baru = RahmaniaAntreanNode(no_pesanan, nama_pelanggan, rincian, total_item, total_bayar)
+        if total_item <= self.batas_prioritas:
+            self.rahmania_enqueue_depan(node_baru)
+            return f"DEPAN (Jalur Cepat <= {self.batas_prioritas} item)"
+        else:
+            self.rahmania_enqueue_belakang(node_baru)
+            return f"BELAKANG (Antrean Reguler > {self.batas_prioritas} item)"
+
+    def rahmania_enqueue_depan(self, node_baru):
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            node_baru.next = self.head
+            self.head.prev = node_baru
+            self.head = node_baru
+
+    def rahmania_enqueue_belakang(self, node_baru):
+        if self.tail is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            node_baru.prev = self.tail
+            self.tail = node_baru
+
+    def rahmania_dequeue(self):
+        if self.head is None:
+            return None
+        node_diproses = self.head
+        if self.head == self.tail:
+            self.head = None
+            self.tail = None
+        else:
+            self.head = self.head.next
+            self.head.prev = None
+        node_diproses.next = None
+        return node_diproses
+
+    def rahmania_peek(self):
+        return self.head
+
+    def rahmania_tampilkan_antrean(self):
+        print("\n================ ANTREAN DAPUR (DEQUE) ================")
+        if self.head is None:
+            print("Antrean dapur sedang kosong.")
+            return
+        curr = self.head
+        urutan = 1
+        while curr is not None:
+            label = f"PRIORITAS <={self.batas_prioritas}" if curr.total_item <= self.batas_prioritas else f"REGULER >{self.batas_prioritas}"
+            print(f"{urutan}. [#{curr.no_pesanan}] {curr.nama_pelanggan} ({curr.total_item} item - {label})")
+            print(f"   Pesanan: {curr.rincian} | Total: Rp {curr.total_bayar:,}")
+            curr = curr.next
+            urutan += 1
+        print("=======================================================")
