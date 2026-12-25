@@ -106,3 +106,31 @@ class MifthaUndoStack:
         while curr is not None:
             print(f"  - {curr.nama} x{curr.jumlah} = Rp {curr.subtotal:,}")
             curr = curr.next
+
+def miftha_demo_output():
+    print("\n--- [OUTPUT MIFTHA - MODUL 1: SLL KATALOG & TOTAL ASET] ---")
+    katalog = MifthaMenuLinkedList()
+    katalog.miftha_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    katalog.miftha_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    katalog.miftha_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    katalog.miftha_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+    katalog.miftha_tampilkan_katalog()
+    print(f"Total Nilai Aset Awal Seluruh Stok : Rp {katalog.miftha_total_aset():,}")
+
+    print("\n--- [OUTPUT MIFTHA - MODUL 3A: STACK UNDO] ---")
+    keranjang = MifthaUndoStack()
+    ok1, m1 = katalog.miftha_kurangi_stok(104, 3)
+    if ok1:
+        keranjang.miftha_push(m1.kode, m1.nama, m1.harga, 3)
+        print(f">> Push ke Stack: {m1.nama} x3")
+    ok2, m2 = katalog.miftha_kurangi_stok(101, 1)
+    if ok2:
+        keranjang.miftha_push(m2.kode, m2.nama, m2.harga, 1)
+        print(f">> Push ke Stack: {m2.nama} x1")
+    keranjang.miftha_tampilkan_keranjang()
+    batal = keranjang.miftha_pop()
+    if batal is not None:
+        katalog.miftha_kembalikan_stok(batal.kode, batal.jumlah)
+        print(f">> UNDO (Pop) berhasil: {batal.nama} x{batal.jumlah} dikembalikan ke stok.")
+    keranjang.miftha_tampilkan_keranjang()
+    print(f"Sisa stok Jalangkote: {katalog.miftha_cari_menu(101).stok} porsi | Kopi Susu: {katalog.miftha_cari_menu(104).stok} porsi")
