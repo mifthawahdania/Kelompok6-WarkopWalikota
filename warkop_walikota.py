@@ -270,3 +270,31 @@ class RahmaniaStrukDLL:
                 break
             else:
                 print(">> Pilihan tidak valid.")
+
+def rahmania_demo_output():
+    print("\n--- [OUTPUT RAHMANIA - MODUL 2: DEQUE ANTREAN DAPUR] ---")
+    dapur = RahmaniaDapurDeque()
+    pos1 = dapur.rahmania_enqueue(1, "Budi", "Kopi Susu Gula Aren (x3)", 3, 45000)
+    print(f"[MASUK] Pesanan #1 Budi (3 item) -> {pos1}")
+    pos2 = dapur.rahmania_enqueue(2, "Sari", "Es Teh Tarik (x1)", 1, 12000)
+    print(f"[MASUK] Pesanan #2 Sari (1 item) -> {pos2}")
+    dapur.rahmania_tampilkan_antrean()
+    depan = dapur.rahmania_peek()
+    print(f"Hasil PEEK (Antrean Terdepan): #{depan.no_pesanan} - {depan.nama_pelanggan} ({depan.total_item} item)")
+    selesai = dapur.rahmania_dequeue()
+    print(f"[DEQUEUE SELESAI] Pesanan #{selesai.no_pesanan} a.n {selesai.nama_pelanggan} sudah disajikan!")
+    dapur.rahmania_tampilkan_antrean()
+
+    print("\n--- [OUTPUT RAHMANIA - MODUL 3B: DLL RIWAYAT STRUK] ---")
+    riwayat = RahmaniaStrukDLL()
+    riwayat.rahmania_tambah_struk(1, "Budi", "Kopi Susu Gula Aren (x3)", 3, 45000)
+    riwayat.rahmania_tambah_struk(2, "Sari", "Es Teh Tarik (x1)", 1, 12000)
+    riwayat.rahmania_tambah_struk(3, "Andi", "Pisang Epe Cokelat Keju (x3)", 3, 54000)
+    curr = riwayat.head
+    print(f"[AWAL / HEAD        ] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
+    curr = curr.next
+    print(f"[MAJU -> curr.next  ] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
+    curr = curr.next
+    print(f"[MAJU -> curr.next  ] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
+    curr = curr.prev
+    print(f"[MUNDUR -> curr.prev] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
