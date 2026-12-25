@@ -298,3 +298,93 @@ def rahmania_demo_output():
     print(f"[MAJU -> curr.next  ] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
     curr = curr.prev
     print(f"[MUNDUR -> curr.prev] Struk #{curr.no_pesanan} | {curr.nama_pelanggan} | Rp {curr.total_bayar:,}")
+
+class NabilaShellSorter:
+    def nabila_konversi_ke_array(self, head):
+        arr = []
+        curr = head
+        while curr is not None:
+            arr.append(curr)
+            curr = curr.next
+        return arr
+
+    def nabila_shell_sort_menu_harga(self, head_menu):
+        arr = self.nabila_konversi_ke_array(head_menu)
+        n = len(arr)
+        gap = n // 2
+
+        while gap > 0:
+            for i in range(gap, n):
+                temp = arr[i]
+                j = i
+                # [LIVE-EDIT MIFTHA]: Ubah tanda '>' menjadi '<' (Harga Termahal)
+                while j >= gap and arr[j - gap].harga > temp.harga:
+                    arr[j] = arr[j - gap]
+                    j -= gap
+                arr[j] = temp
+            gap //= 2
+
+        return arr
+
+    def nabila_tampilkan_menu_terurut(self, head_menu):
+        hasil = self.nabila_shell_sort_menu_harga(head_menu)
+        print("\n========== MENU URUT HARGA TERMURAH (SHELL SORT) ==========")
+        if len(hasil) == 0:
+            print("Menu kosong.")
+            return
+        print(f"{'Kode':<6} | {'Nama Menu':<26} | {'Kategori':<10} | {'Harga':<12} | {'Stok'}")
+        print("-" * 74)
+        for item in hasil:
+            print(f"{item.kode:<6} | {item.nama:<26} | {item.kategori:<10} | Rp {item.harga:<9,} | {item.stok} porsi")
+        print("-" * 74)
+
+    def nabila_shell_sort_struk_omzet(self, head_struk):
+        arr = self.nabila_konversi_ke_array(head_struk)
+        n = len(arr)
+        gap = n // 2
+
+        while gap > 0:
+            for i in range(gap, n):
+                temp = arr[i]
+                j = i
+                while j >= gap and arr[j - gap].total_bayar < temp.total_bayar:
+                    arr[j] = arr[j - gap]
+                    j -= gap
+                arr[j] = temp
+            gap //= 2
+
+        return arr
+
+    def nabila_tutup_kasir_simpan(self, struk_dll, menu_sll):
+        hasil_urut = self.nabila_shell_sort_struk_omzet(struk_dll.head)
+        total_omzet = 0
+        for s in hasil_urut:
+            total_omzet += s.total_bayar
+
+        nilai_aset_sisa = menu_sll.miftha_total_aset()
+        nama_file = "laporan_warkop_walikota.txt"
+
+        with open(nama_file, "w") as f:
+            f.write("==============================================================\n")
+            f.write("         LAPORAN TUTUP KASIR - WARKOP WALIKOTA (KEL 6)        \n")
+            f.write("         DIURUTKAN BERDASARKAN OMZET TERBESAR (SHELL SORT)    \n")
+            f.write("==============================================================\n\n")
+
+            if len(hasil_urut) == 0:
+                f.write("Belum ada transaksi yang tercatat hari ini.\n")
+            else:
+                peringkat = 1
+                for s in hasil_urut:
+                    f.write(f"{peringkat}. Struk #{s.no_pesanan} | Pelanggan: {s.nama_pelanggan}\n")
+                    f.write(f"   Pesanan : {s.rincian} ({s.total_item} porsi)\n")
+                    f.write(f"   Omzet   : Rp {s.total_bayar:,}\n\n")
+                    peringkat += 1
+
+            f.write("--------------------------------------------------------------\n")
+            f.write(f"TOTAL OMZET HARI INI      : Rp {total_omzet:,}\n")
+            f.write(f"TOTAL NILAI ASET STOK SISA: Rp {nilai_aset_sisa:,}\n")
+            f.write("==============================================================\n")
+
+        print(f"\n[BERHASIL] Kasir ditutup. Laporan tersimpan ke '{nama_file}'.")
+        print(f"Total Omzet Hari Ini       : Rp {total_omzet:,}")
+        print(f"Total Nilai Aset Stok Sisa : Rp {nilai_aset_sisa:,}")
