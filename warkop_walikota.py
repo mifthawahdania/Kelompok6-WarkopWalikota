@@ -150,7 +150,6 @@ class RahmaniaDapurDeque:
     def __init__(self):
         self.head = None
         self.tail = None
-        # [LIVE-EDIT NABILA]: Ubah angka 2 menjadi 4
         self.batas_prioritas = 2
 
     def rahmania_enqueue(self, no_pesanan, nama_pelanggan, rincian, total_item, total_bayar):
@@ -317,7 +316,6 @@ class NabilaShellSorter:
             for i in range(gap, n):
                 temp = arr[i]
                 j = i
-                # [LIVE-EDIT MIFTHA]: Ubah tanda '>' menjadi '<' (Harga Termahal)
                 while j >= gap and arr[j - gap].harga > temp.harga:
                     arr[j] = arr[j - gap]
                     j -= gap
