@@ -517,3 +517,31 @@ def nabila_jalankan_aplikasi():
 
         else:
             print(">> Pilihan tidak valid, masukkan angka 1 sampai 7.")    
+
+def nabila_demo_output():
+    print("\n--- [OUTPUT NABILA - MODUL 4: SHELL SORT HARGA TERMURAH] ---")
+    katalog_nabila = MifthaMenuLinkedList()
+    katalog_nabila.miftha_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    katalog_nabila.miftha_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    katalog_nabila.miftha_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    katalog_nabila.miftha_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+    sorter = NabilaShellSorter()
+    sorter.nabila_tampilkan_menu_terurut(katalog_nabila.head)
+
+    print("\n--- [OUTPUT NABILA - MODUL 4: SHELL SORT OMZET & FILE TXT] ---")
+    katalog_sisa = MifthaMenuLinkedList()
+    katalog_sisa.miftha_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 7)
+    katalog_sisa.miftha_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 7)
+    katalog_sisa.miftha_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 2)
+    katalog_sisa.miftha_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+    riwayat_uji = RahmaniaStrukDLL()
+    riwayat_uji.rahmania_tambah_struk(1, "Budi", "Kopi Susu Gula Aren (x3)", 3, 45000)
+    riwayat_uji.rahmania_tambah_struk(2, "Sari", "Es Teh Tarik (x1)", 1, 12000)
+    riwayat_uji.rahmania_tambah_struk(3, "Andi", "Pisang Epe Cokelat Keju (x3)", 3, 54000)
+    sorter.nabila_tutup_kasir_simpan(riwayat_uji, katalog_sisa)
+
+
+if __name__ == "__main__":
+    miftha_demo_output()
+    rahmania_demo_output()
+    nabila_demo_output()
