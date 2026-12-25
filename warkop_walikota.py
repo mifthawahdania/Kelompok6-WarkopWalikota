@@ -388,3 +388,132 @@ class NabilaShellSorter:
         print(f"\n[BERHASIL] Kasir ditutup. Laporan tersimpan ke '{nama_file}'.")
         print(f"Total Omzet Hari Ini       : Rp {total_omzet:,}")
         print(f"Total Nilai Aset Stok Sisa : Rp {nilai_aset_sisa:,}")
+
+def nabila_jalankan_aplikasi():
+    katalog = MifthaMenuLinkedList()
+    dapur = RahmaniaDapurDeque()
+    riwayat_struk = RahmaniaStrukDLL()
+    sorter = NabilaShellSorter()
+
+    katalog.miftha_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    katalog.miftha_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    katalog.miftha_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    katalog.miftha_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+
+    nomor_pesanan = 1
+
+    while True:
+        print("\n================ WARKOP WALIKOTA (KELOMPOK 6) ================")
+        print("1. Lihat Katalog Menu & Total Nilai Aset Stok (Modul 1)")
+        print("2. Buat Pesanan Baru + Fitur Undo Stack (Modul 1 & 3A)")
+        print("3. Lihat Antrean Dapur / Peek (Modul 2 - Deque)")
+        print("4. Proses / Sajikan Pesanan Terdepan (Modul 2 - Dequeue)")
+        print("5. Navigasi Riwayat Struk Maju/Mundur (Modul 3B - DLL)")
+        print("6. Urutkan Menu Harga Termurah (Modul 4 - Shell Sort)")
+        print("7. TUTUP KASIR & Simpan Laporan Omzet (Modul 4 - File I/O)")
+        print("==============================================================")
+
+        pilih = input("Pilih menu (1-7): ").strip()
+
+        if pilih == "1":
+            katalog.miftha_tampilkan_katalog()
+            aset = katalog.miftha_total_aset()
+            print(f"Total Nilai Aset Seluruh Stok: Rp {aset:,}")
+
+        elif pilih == "2":
+            nama_pelanggan = input("\nNama Pelanggan: ").strip()
+            if nama_pelanggan == "":
+                nama_pelanggan = "Pelanggan Umum"
+
+            keranjang = MifthaUndoStack()
+
+            while True:
+                katalog.miftha_tampilkan_katalog()
+                keranjang.miftha_tampilkan_keranjang()
+                print("\nOpsi Transaksi: [1] Tambah Item | [2] Undo Item Terakhir | [3] Bayar & Kirim ke Dapur | [4] Batal")
+                sub = input("Pilih aksi: ").strip()
+
+                if sub == "1":
+                    try:
+                        kode_in = int(input("Masukkan Kode Menu: "))
+                        qty_in = int(input("Masukkan Jumlah Porsi: "))
+                    except ValueError:
+                        print(">> Input harus berupa angka!")
+                        continue
+
+                    sukses, hasil = katalog.miftha_kurangi_stok(kode_in, qty_in)
+                    if sukses:
+                        keranjang.miftha_push(hasil.kode, hasil.nama, hasil.harga, qty_in)
+                        print(f">> Ditambahkan: {hasil.nama} x{qty_in}")
+                    else:
+                        print(f">> Gagal: {hasil}")
+
+                elif sub == "2":
+                    item_batal = keranjang.miftha_pop()
+                    if item_batal is None:
+                        print(">> Keranjang kosong, tidak ada item untuk di-Undo.")
+                    else:
+                        katalog.miftha_kembalikan_stok(item_batal.kode, item_batal.jumlah)
+                        print(f">> UNDO berhasil: {item_batal.nama} x{item_batal.jumlah} dikembalikan ke stok.")
+
+                elif sub == "3":
+                    if keranjang.miftha_is_empty():
+                        print(">> Keranjang masih kosong, belum bisa dibayar.")
+                        continue
+
+                    total_item = 0
+                    total_bayar = 0
+                    rincian = ""
+
+                    while not keranjang.miftha_is_empty():
+                        item = keranjang.miftha_pop()
+                        total_item += item.jumlah
+                        total_bayar += item.subtotal
+                        teks_item = f"{item.nama} (x{item.jumlah})"
+                        if rincian == "":
+                            rincian = teks_item
+                        else:
+                            rincian = teks_item + ", " + rincian
+
+                    posisi = dapur.rahmania_enqueue(nomor_pesanan, nama_pelanggan, rincian, total_item, total_bayar)
+                    riwayat_struk.rahmania_tambah_struk(nomor_pesanan, nama_pelanggan, rincian, total_item, total_bayar)
+
+                    print(f"\n[LUNAS] Pesanan #{nomor_pesanan} a.n {nama_pelanggan} (Total: Rp {total_bayar:,})")
+                    print(f"Masuk Antrean Dapur lewat: {posisi}")
+                    nomor_pesanan += 1
+                    break
+
+                elif sub == "4":
+                    while not keranjang.miftha_is_empty():
+                        item = keranjang.miftha_pop()
+                        katalog.miftha_kembalikan_stok(item.kode, item.jumlah)
+                    print(">> Pesanan dibatalkan, seluruh stok dikembalikan.")
+                    break
+                else:
+                    print(">> Opsi tidak dikenal.")
+
+        elif pilih == "3":
+            dapur.rahmania_tampilkan_antrean()
+            depan = dapur.rahmania_peek()
+            if depan is not None:
+                print(f"Pesanan Paling Depan (PEEK): #{depan.no_pesanan} - {depan.nama_pelanggan} ({depan.total_item} item)")
+
+        elif pilih == "4":
+            selesai = dapur.rahmania_dequeue()
+            if selesai is None:
+                print("\nAntrean dapur kosong, tidak ada pesanan yang bisa diproses.")
+            else:
+                print(f"\n[SELESAI DIMASAK] Pesanan #{selesai.no_pesanan} a.n {selesai.nama_pelanggan} ({selesai.rincian}) sudah disajikan!")
+
+        elif pilih == "5":
+            riwayat_struk.rahmania_navigasi_struk()
+
+        elif pilih == "6":
+            sorter.nabila_tampilkan_menu_terurut(katalog.head)
+
+        elif pilih == "7":
+            sorter.nabila_tutup_kasir_simpan(riwayat_struk, katalog)
+            break
+
+        else:
+            print(">> Pilihan tidak valid, masukkan angka 1 sampai 7.")    
