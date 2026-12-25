@@ -210,3 +210,63 @@ class RahmaniaDapurDeque:
             curr = curr.next
             urutan += 1
         print("=======================================================")
+
+class RahmaniaStrukNode:
+    def __init__(self, no_pesanan, nama_pelanggan, rincian, total_item, total_bayar):
+        self.no_pesanan = no_pesanan
+        self.nama_pelanggan = nama_pelanggan
+        self.rincian = rincian
+        self.total_item = total_item
+        self.total_bayar = total_bayar
+        self.prev = None
+        self.next = None
+
+
+class RahmaniaStrukDLL:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def rahmania_tambah_struk(self, no_pesanan, nama_pelanggan, rincian, total_item, total_bayar):
+        node_baru = RahmaniaStrukNode(no_pesanan, nama_pelanggan, rincian, total_item, total_bayar)
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            node_baru.prev = self.tail
+            self.tail = node_baru
+
+    def rahmania_navigasi_struk(self):
+        if self.head is None:
+            print("\nBelum ada riwayat struk transaksi.")
+            return
+
+        curr = self.head
+        while True:
+            print("\n---------------- RIWAYAT STRUK LUNAS ----------------")
+            print(f"No Pesanan : #{curr.no_pesanan}")
+            print(f"Pelanggan  : {curr.nama_pelanggan}")
+            print(f"Rincian    : {curr.rincian}")
+            print(f"Total Item : {curr.total_item} porsi")
+            print(f"Total Bayar: Rp {curr.total_bayar:,}")
+            print("-----------------------------------------------------")
+            status_prev = "Ada" if curr.prev is not None else "Awal"
+            status_next = "Ada" if curr.next is not None else "Akhir"
+            print(f"Navigasi: [P] Mundur ({status_prev}) | [N] Maju ({status_next}) | [K] Keluar")
+
+            pilihan = input("Pilih navigasi (P/N/K): ").strip().upper()
+            if pilihan == "N":
+                if curr.next is not None:
+                    curr = curr.next
+                else:
+                    print(">> Sudah berada di struk paling terakhir.")
+            elif pilihan == "P":
+                if curr.prev is not None:
+                    curr = curr.prev
+                else:
+                    print(">> Sudah berada di struk paling pertama.")
+            elif pilihan == "K":
+                break
+            else:
+                print(">> Pilihan tidak valid.")
